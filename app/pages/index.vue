@@ -79,6 +79,25 @@
       </div>
     </section>
 
+    <!-- Komentar & insight Instagram/Threads -->
+    <section id="komentar" class="section scroll-mt-16 border-t border-line">
+      <div class="container-page">
+        <div class="max-w-[40rem]">
+          <p class="eyebrow">Instagram &amp; Threads · segera hadir</p>
+          <h2 class="section-title">Komentar di post kamu, ikut masuk ke inbox.</h2>
+          <p class="section-lead">Bukan cuma DM. Komentar Instagram dan Threads bisa dibalas, diatur, dan dibaca datanya dari RinkBolt.</p>
+        </div>
+        <ul class="mt-12 grid gap-4 sm:grid-cols-2">
+          <li v-for="c in commentFeatures" :key="c.title" class="rounded-xl bg-sunken p-6 sm:p-8">
+            <component :is="c.icon" class="h-6 w-6 text-brand-ink" aria-hidden="true" />
+            <h3 class="mt-4 text-heading-3 text-ink">{{ c.title }}</h3>
+            <p class="mt-2 text-body-sm text-ink-muted sm:text-body">{{ c.desc }}</p>
+            <p v-if="c.note" class="mt-3 text-caption text-ink-subtle">{{ c.note }}</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Cara mulai -->
     <section class="section bg-sunken">
       <div class="container-page">
@@ -135,7 +154,7 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowRight, CalendarClock, Check, CheckCheck, Inbox, LayoutTemplate, MessageCircle, Users, Webhook } from 'lucide-vue-next'
+import { ArrowRight, BarChart3, CalendarClock, Check, CheckCheck, EyeOff, Inbox, LayoutTemplate, MessageCircle, MessagesSquare, Users, Webhook, Zap } from 'lucide-vue-next'
 import { SIGNUP_URL, WHATSAPP_URL } from '~/utils/links'
 
 useSeoMeta({
@@ -154,6 +173,13 @@ const features = [
   { icon: LayoutTemplate, title: 'Template pesan', desc: 'Kelola template teks, gambar, dokumen, dan video yang sudah disetujui Meta.' },
   { icon: CalendarClock, title: 'Upload konten ke 4 platform', desc: 'Unggah video dan foto ke YouTube, TikTok, Instagram, dan Threads, atur jadwal tayangnya, lalu pantau insight dari workspace yang sama.' },
   { icon: Webhook, title: 'API & webhook', desc: 'Sambungkan toko online, ERP, atau aplikasi internalmu.' },
+]
+
+const commentFeatures = [
+  { icon: MessagesSquare, title: 'Inbox komentar', desc: 'Komentar di post Instagram dan Threads masuk seketika. Baca dan balas semuanya dari satu tempat, tanpa buka aplikasinya satu per satu.' },
+  { icon: Zap, title: 'Aturan Komentar', desc: 'Atur kata kunci, misalnya INFO. Komentar yang memuatnya otomatis dibalas lewat DM Instagram, dibalas publik, disembunyikan, atau kontaknya diberi label.', note: 'Satu DM per komentar, sesuai aturan Meta.' },
+  { icon: EyeOff, title: 'Moderasi', desc: 'Komentar spam atau menyinggung bisa disembunyikan atau dihapus langsung dari RinkBolt.' },
+  { icon: BarChart3, title: 'Insights', desc: 'Lihat post terbaik, jam terbaik untuk posting (heatmap dalam WIB), dan perbandingan minggu ini dengan minggu lalu. Ringkasannya dikirim ke emailmu tiap Senin pagi.' },
 ]
 
 const steps = [
