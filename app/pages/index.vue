@@ -10,13 +10,31 @@
             Meta Tech Provider resmi
           </p>
           <h1 class="mt-6 text-display-lg text-white sm:text-display-xl">
-            Semua chat pelanggan, <span class="text-brand-light">satu inbox.</span>
+            WhatsApp resmi + auto-posting sosmed, <span class="text-brand-light">satu dashboard.</span>
           </h1>
-          <p class="mt-5 max-w-[34rem] text-body-lg text-on-navy">
-            Balas WhatsApp, Instagram, dan Threads bareng tim, kirim broadcast yang terasa personal, lalu jadwalkan konten ke Instagram, Threads, TikTok, dan YouTube dan pantau hasilnya dari satu workspace.
+          <p class="mt-5 max-w-[36rem] text-body-lg text-on-navy">
+            Balas dan broadcast lewat WhatsApp Business API resmi tanpa takut nomor diblokir. Jadwalkan konten ke Instagram, Threads, TikTok, dan YouTube, lalu pantau insight-nya dari tempat yang sama.
           </p>
+          <div class="mt-7 grid gap-3 sm:grid-cols-2">
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white"><PlatformLogo name="whatsapp" class="h-6 w-6" /></span>
+              <span>
+                <span class="block text-label text-white">WhatsApp Gateway resmi</span>
+                <span class="block text-caption text-on-navy">Cloud API Meta, bukan aplikasi tembakan</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+              <span class="flex shrink-0 -space-x-2">
+                <span v-for="name in socials" :key="name" class="grid h-9 w-9 place-items-center rounded-full bg-white ring-2 ring-navy"><PlatformLogo :name="name" class="h-[18px] w-[18px]" /></span>
+              </span>
+              <span>
+                <span class="block text-label text-white">Auto-posting 4 sosmed</span>
+                <span class="block text-caption text-on-navy">Jadwal, utas, dan insight</span>
+              </span>
+            </div>
+          </div>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a :href="SIGNUP_URL" class="btn btn-primary btn-lg">Coba gratis <ArrowRight class="h-5 w-5" aria-hidden="true" /></a>
+            <a :href="SIGNUP_URL" class="btn btn-primary btn-lg">Coba gratis 3 hari <ArrowRight class="h-5 w-5" aria-hidden="true" /></a>
             <a :href="WHATSAPP_URL" target="_blank" rel="noopener noreferrer" class="btn btn-on-dark btn-lg">Tanya tim kami</a>
           </div>
           <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-body-sm text-on-navy">
@@ -28,6 +46,17 @@
           <!-- Di HP mockup lebih tinggi dari lingkaran, jadi lingkaran digeser ke pojok supaya tetap terlihat. -->
           <div class="absolute -right-10 top-0 aspect-square w-[72%] rounded-full bg-brand sm:left-1/2 sm:right-auto sm:top-1/2 sm:w-[78%] sm:-translate-x-1/2 sm:-translate-y-1/2" aria-hidden="true" />
           <InboxMockup class="relative" />
+          <!-- Kartu jadwal mengambang: menunjukkan posting otomatis di samping inbox WhatsApp. -->
+          <div class="settle-in relative mt-4 rounded-xl border border-line bg-white p-4 text-ink shadow-lg sm:absolute sm:-bottom-6 sm:-left-6 sm:mt-0 sm:w-[19rem]">
+            <p class="text-label">Terjadwal hari ini</p>
+            <ul class="mt-3 space-y-2.5">
+              <li v-for="item in heroSchedule" :key="item.name" class="flex items-center gap-3">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sunken"><PlatformLogo :name="item.name" class="h-4 w-4" /></span>
+                <span class="min-w-0 flex-1 truncate text-body-sm">{{ item.title }}</span>
+                <span class="shrink-0 text-caption tabular-nums text-ink-subtle">{{ item.time }}</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -43,9 +72,14 @@
             <span class="block text-caption text-ink-subtle">WhatsApp Business Platform (Cloud API)</span>
           </span>
         </div>
-        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-label text-ink-muted">
-          <li v-for="item in trust" :key="item" class="flex items-center gap-2"><CheckCheck class="h-4 w-4 text-success" aria-hidden="true" />{{ item }}</li>
-        </ul>
+        <div>
+          <p class="text-caption text-ink-subtle">Terhubung lewat jalur resmi tiap platform</p>
+          <ul class="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <li v-for="name in allPlatforms" :key="name" class="flex items-center gap-2 text-label text-ink">
+              <PlatformLogo :name="name" class="h-6 w-6" />{{ platformLabel[name] }}
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -98,25 +132,54 @@
         </div>
 
         <div class="min-w-0 lg:col-span-6">
-          <div class="rounded-xl bg-sunken p-5 sm:p-6" aria-label="Contoh jadwal konten minggu ini">
+          <InsightMockup />
+        </div>
+      </div>
+      <div class="container-page mt-12">
+        <CalendarMockup />
+      </div>
+    </section>
+
+    <!-- Agen AI -->
+    <section id="agen-ai" class="section scroll-mt-16 bg-sunken">
+      <div class="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div class="min-w-0 lg:col-span-6">
+          <p class="eyebrow">Ramah agen AI</p>
+          <h2 class="section-title">Suruh asisten AI-mu yang posting dan baca insight.</h2>
+          <p class="section-lead">RinkBolt punya server MCP dan REST API, jadi agen AI seperti Claude, Hermes, Grok, atau agen buatanmu sendiri bisa langsung bekerja di workspace kamu.</p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            <li v-for="agent in agents" :key="agent.name" class="flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-2 pr-3.5 text-label text-ink">
+              <PlatformLogo v-if="agent.logo" :name="agent.logo" class="h-5 w-5" />
+              <span v-else class="grid h-5 w-5 place-items-center rounded-full bg-navy text-[10px] font-bold text-white" aria-hidden="true">{{ agent.name[0] }}</span>
+              {{ agent.name }}
+            </li>
+          </ul>
+          <ul class="mt-8 space-y-4">
+            <li v-for="a in agentAbilities" :key="a" class="flex gap-3 text-body-sm text-ink">
+              <Check class="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />{{ a }}
+            </li>
+          </ul>
+          <NuxtLink to="/docs#mcp-overview" class="btn btn-secondary mt-8">Lihat cara menyambungkan <ArrowRight class="h-[18px] w-[18px]" aria-hidden="true" /></NuxtLink>
+        </div>
+
+        <div class="min-w-0 lg:col-span-6">
+          <div class="rounded-xl border border-line bg-white p-5 shadow-sm sm:p-6" aria-label="Contoh percakapan dengan agen AI">
             <div class="flex items-center justify-between">
-              <p class="text-label text-ink">Jadwal konten</p>
-              <p class="text-caption text-ink-subtle">Contoh tampilan</p>
+              <p class="flex items-center gap-2 text-label text-ink"><Bot class="h-4 w-4 text-brand-ink" aria-hidden="true" />Asisten AI</p>
+              <p class="text-caption text-ink-subtle">Contoh percakapan</p>
             </div>
-            <ul class="mt-4 space-y-3">
-              <li v-for="item in schedulePreview" :key="item.title" class="flex items-center gap-3 rounded-lg bg-white p-3 sm:p-4">
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-caption font-semibold text-white">{{ item.short }}</span>
-                <span class="min-w-0 flex-1">
-                  <span class="block truncate text-body-sm font-semibold text-ink">{{ item.title }}</span>
-                  <span class="block text-caption text-ink-subtle">{{ item.platform }} · {{ item.time }}</span>
-                </span>
-                <span class="shrink-0 rounded-full px-2.5 py-1 text-caption font-semibold" :class="item.done ? 'bg-success-soft text-success' : 'bg-brand-soft text-brand-ink'">{{ item.status }}</span>
-              </li>
-            </ul>
-            <div class="mt-5 rounded-lg bg-white p-4">
-              <p class="text-label text-ink">Jam terbaik minggu ini</p>
-              <p class="mt-1 text-body-sm text-ink-muted">Kamis 19.00 WIB, rata-rata interaksi paling tinggi dari 90 hari terakhir.</p>
+            <div class="mt-5 space-y-3">
+              <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-navy px-4 py-3 text-body-sm text-white">Jadwalkan video promo ini ke TikTok dan Instagram besok jam 7 malam, terus kasih tahu post mana yang paling ramai minggu ini.</p>
+              <div class="max-w-[90%] rounded-2xl rounded-bl-md bg-sunken px-4 py-3 text-body-sm text-ink">
+                <p>Siap. Sudah aku jadwalkan lewat RinkBolt:</p>
+                <ul class="mt-2 space-y-1.5">
+                  <li class="flex items-center gap-2"><PlatformLogo name="tiktok" class="h-4 w-4" />TikTok · Besok 19.00</li>
+                  <li class="flex items-center gap-2"><PlatformLogo name="instagram" class="h-4 w-4" />Instagram Reels · Besok 19.00</li>
+                </ul>
+                <p class="mt-2">Post paling ramai minggu ini: carousel "Promo akhir pekan" di Instagram, reach naik 38% dari minggu lalu.</p>
+              </div>
             </div>
+            <p class="mt-4 text-caption text-ink-subtle">Agen memakai alat RinkBolt seperti membuat jadwal posting, membaca insight, dan membalas komentar.</p>
           </div>
         </div>
       </div>
@@ -138,6 +201,44 @@
             <p v-if="c.note" class="mt-3 text-caption text-ink-subtle">{{ c.note }}</p>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Harga -->
+    <section id="harga" class="section scroll-mt-16 border-t border-line">
+      <div class="container-page">
+        <div class="mx-auto max-w-[44rem] text-center">
+          <p class="eyebrow">Harga</p>
+          <h2 class="section-title">Mulai dari Rp20 ribu sebulan.</h2>
+          <p class="section-lead">Semua paket sudah termasuk posting ke empat sosmed, inbox komentar, dan insight. WhatsApp Business API resmi tersedia di paket Bisnis. Coba gratis 3 hari dengan semua fitur paket Bisnis, tanpa kartu kredit. Setelah 3 hari, pilih paket untuk lanjut.</p>
+        </div>
+
+        <ul class="mt-12 grid gap-5 lg:grid-cols-3">
+          <li v-for="plan in plans" :key="plan.name" class="relative flex flex-col rounded-xl border p-6 sm:p-8" :class="plan.popular ? 'border-brand bg-brand-soft' : 'border-line bg-white'">
+            <span v-if="plan.popular" class="absolute -top-3 left-6 rounded-full bg-brand px-3 py-1 text-caption font-semibold text-white">Paling dipilih</span>
+            <h3 class="text-heading-3 text-ink">{{ plan.name }}</h3>
+            <p class="mt-1 text-body-sm text-ink-muted">{{ plan.for }}</p>
+            <p class="mt-6 flex items-baseline gap-1 text-ink">
+              <span class="text-display-lg">{{ plan.price }}</span>
+              <span class="text-body-sm text-ink-muted">/bulan</span>
+            </p>
+            <ul class="mt-6 flex-1 space-y-3">
+              <li v-for="item in plan.items" :key="item" class="flex gap-3 text-body-sm text-ink">
+                <Check class="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />{{ item }}
+              </li>
+            </ul>
+            <a :href="SIGNUP_URL" class="btn mt-8" :class="plan.popular ? 'btn-primary' : 'btn-outline'">Coba gratis 3 hari</a>
+          </li>
+        </ul>
+
+        <div class="mt-8 flex gap-4 rounded-xl bg-sunken p-6 sm:p-8">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white"><PlatformLogo name="whatsapp" class="h-6 w-6" /></span>
+          <div>
+            <h3 class="text-body font-semibold text-ink">Biaya pesan WhatsApp dibayar langsung ke Meta</h3>
+            <p class="mt-1 text-body-sm text-ink-muted">RinkBolt adalah platform jalur resmi WhatsApp Business API. Harga paket di atas adalah biaya pakai RinkBolt. Pesan WhatsApp yang dikenai biaya, seperti broadcast promo dan notifikasi lewat template, ditagih Meta per pesan ke akun bisnis Meta milikmu sesuai tarif resmi Meta. Membalas pelanggan yang chat duluan dalam 24 jam umumnya tidak dikenai biaya.</p>
+            <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-label text-brand-ink hover:underline">Lihat tarif resmi Meta <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -186,9 +287,9 @@
     <section class="section">
       <div class="container-page text-center">
         <h2 class="mx-auto max-w-[48rem] text-[clamp(1.75rem,4.4vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.02em] text-ink">Pelanggan lagi nunggu balasanmu.</h2>
-        <p class="mx-auto mt-4 max-w-[36rem] text-body-lg text-ink-muted">Bikin workspace gratis sekarang, atau ngobrol dulu sama tim kami soal kebutuhan bisnismu.</p>
+        <p class="mx-auto mt-4 max-w-[36rem] text-body-lg text-ink-muted">Coba semua fitur paket Bisnis gratis selama 3 hari, atau ngobrol dulu sama tim kami soal kebutuhan bisnismu.</p>
         <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a :href="SIGNUP_URL" class="btn btn-primary">Coba gratis</a>
+          <a :href="SIGNUP_URL" class="btn btn-primary">Coba gratis 3 hari</a>
           <a :href="WHATSAPP_URL" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><MessageCircle class="h-[18px] w-[18px]" aria-hidden="true" /> Diskusi via WhatsApp</a>
         </div>
       </div>
@@ -197,7 +298,7 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowRight, BarChart3, Bot, CalendarClock, CalendarDays, Check, CheckCheck, EyeOff, Images, Inbox, LayoutTemplate, MessageCircle, MessagesSquare, Send, Users, Webhook, Zap } from 'lucide-vue-next'
+import { ArrowRight, BarChart3, Bot, CalendarClock, CalendarDays, Check, EyeOff, Images, Inbox, LayoutTemplate, MessageCircle, MessagesSquare, Send, Users, Webhook, Zap } from 'lucide-vue-next'
 import { SIGNUP_URL, WHATSAPP_URL } from '~/utils/links'
 
 useSeoMeta({
@@ -207,8 +308,15 @@ useSeoMeta({
   ogDescription: 'Inbox bersama, broadcast, posting terjadwal ke 4 sosmed, dan insight di atas jalur resmi Meta.',
 })
 
-const heroPoints = ['Jalur resmi Meta', 'Nomor tetap milikmu', 'Didampingi tim lokal']
-const trust = ['Nomor terverifikasi Meta', 'Template disetujui Meta', 'Tanpa aplikasi tidak resmi']
+const heroPoints = ['Jalur resmi Meta', 'Nomor tetap milikmu', 'Siap dipakai agen AI', 'Didampingi tim lokal']
+const socials = ['instagram', 'threads', 'tiktok', 'youtube'] as const
+const allPlatforms = ['whatsapp', 'instagram', 'threads', 'tiktok', 'youtube'] as const
+const platformLabel = { whatsapp: 'WhatsApp', instagram: 'Instagram', threads: 'Threads', tiktok: 'TikTok', youtube: 'YouTube' } as const
+const heroSchedule = [
+  { name: 'instagram', title: 'Promo akhir pekan', time: '19.00' },
+  { name: 'threads', title: 'Utas tips memilih paket', time: '20.30' },
+  { name: 'tiktok', title: 'Behind the scene', time: '21.00' },
+] as const
 
 const features = [
   { icon: Inbox, title: 'Inbox bersama', desc: 'Satu kotak masuk untuk WhatsApp, Instagram, dan Threads. Bagi percakapan ke anggota tim tanpa saling tumpang tindih.' },
@@ -226,11 +334,19 @@ const postingFeatures = [
   { icon: Bot, title: 'Bisa disuruh asisten AI', desc: 'Sambungkan lewat API atau MCP supaya asisten AI dan sistemmu bisa membuat jadwal posting dan membaca insight tanpa buka dashboard.' },
 ]
 
-const schedulePreview = [
-  { short: 'IG', title: 'Promo akhir pekan · carousel 5 foto', platform: 'Instagram', time: 'Jumat 19.00', status: 'Terjadwal', done: false },
-  { short: 'TH', title: 'Tips memilih paket · utas 4 postingan', platform: 'Threads', time: 'Sabtu 08.30', status: 'Terjadwal', done: false },
-  { short: 'TT', title: 'Behind the scene produksi', platform: 'TikTok', time: 'Kemarin 20.00', status: 'Terbit', done: true },
-  { short: 'YT', title: 'Review produk terbaru', platform: 'YouTube', time: 'Kemarin 16.00', status: 'Terbit', done: true },
+
+const agents = [
+  { name: 'Claude', logo: 'claude' },
+  { name: 'Hermes' },
+  { name: 'Grok' },
+  { name: 'Agen MCP lainnya', logo: 'mcp' },
+] as const
+const agentAbilities = [
+  'Membuat dan membatalkan jadwal posting ke Instagram, Threads, TikTok, dan YouTube, termasuk utas Threads.',
+  'Mengunggah media, memasang thumbnail YouTube, dan membaca daftar postingan.',
+  'Membaca insight akun dan tiap postingan untuk bikin laporan.',
+  'Membaca dan membalas komentar di inbox Engagement.',
+  'Mengirim pesan WhatsApp dan menerima pesan masuk lewat REST API dan webhook.',
 ]
 
 const commentFeatures = [
@@ -239,6 +355,56 @@ const commentFeatures = [
   { icon: EyeOff, title: 'Moderasi', desc: 'Komentar spam atau menyinggung bisa disembunyikan atau dihapus langsung dari RinkBolt.' },
   { icon: BarChart3, title: 'Insights', desc: 'Lihat post terbaik, jam terbaik untuk posting (heatmap dalam WIB), dan perbandingan minggu ini dengan minggu lalu. Ringkasannya dikirim ke emailmu tiap Senin pagi.' },
 ]
+
+const fallbackPlans = [
+  {
+    name: 'Hemat', price: 'Rp20rb', for: 'Untuk usaha atau kreator yang dikelola sendiri.', popular: false,
+    items: ['1 anggota tim', 'Posting ke Instagram, Threads, TikTok, dan YouTube', 'Posting 3 kali per hari per platform', 'YouTube 1 video per hari', 'Inbox komentar dan DM Instagram & Threads', '1 Aturan Komentar', 'Insight dan email ringkasan mingguan'],
+  },
+  {
+    name: 'Pro', price: 'Rp35rb', for: 'Untuk toko dengan tim kecil yang membalas bergantian.', popular: true,
+    items: ['3 anggota tim', 'Semua di paket Hemat', 'Posting 10 kali per hari per platform', 'YouTube 2 video per hari', '5 Aturan Komentar', 'Utas Threads dan kalender konten'],
+  },
+  {
+    name: 'Bisnis', price: 'Rp50rb', for: 'Untuk brand atau agensi yang mengelola banyak konten.', popular: false,
+    items: ['10 anggota tim', 'Semua di paket Pro', 'WhatsApp Business API resmi: inbox, broadcast, dan otomasi chat', 'Posting 20 kali per hari per platform', 'YouTube 3 video per hari', 'Aturan Komentar tanpa batas', 'REST API, webhook, dan MCP untuk asisten AI'],
+  },
+]
+
+// Harga dari Admin RinkBolt; bila API tidak terjangkau, pakai fallbackPlans di atas.
+const { data: livePlans } = await useFetch('/api/plans')
+
+const rupiah = (cents: number) => {
+  const value = Math.round(cents / 100)
+  return value % 1000 === 0 && value >= 1000 ? `Rp${value / 1000}rb` : `Rp${value.toLocaleString('id-ID')}`
+}
+
+const limitLine = (n: number | null | undefined, one: (v: number) => string, unlimited: string) =>
+  n === null ? unlimited : typeof n === 'number' ? one(n) : null
+
+function itemsFromLimits(l: Record<string, number | null>) {
+  const posts = l.instagramPostsPerDay
+  return [
+    limitLine(l.teamMembers, v => `${v} anggota tim`, 'Anggota tim tanpa batas'),
+    l.whatsapp ? 'WhatsApp Business API resmi: inbox dan broadcast' : null,
+    'Inbox komentar dan DM Instagram & Threads',
+    limitLine(posts, v => `Posting ${v} kali per hari per platform`, 'Posting tanpa batas harian'),
+    limitLine(l.youtubePostsPerDay, v => `YouTube ${v} video per hari`, 'YouTube tanpa batas harian'),
+    limitLine(l.commentRules, v => `${v} Aturan Komentar`, 'Aturan Komentar tanpa batas'),
+  ].filter((x): x is string => Boolean(x))
+}
+
+const plans = computed(() => {
+  const live = livePlans.value
+  if (!live?.length) return fallbackPlans
+  return live.map(p => ({
+    name: p.name,
+    price: rupiah(p.priceMonthly),
+    for: p.description ?? '',
+    popular: p.popular,
+    items: p.highlights.length ? p.highlights : itemsFromLimits({ ...p.limits, whatsapp: p.whatsapp ? 1 : 0 }),
+  }))
+})
 
 const steps = [
   { title: 'Daftar dan buat workspace', desc: 'Bikin akun RinkBolt lalu undang anggota tim yang ikut membalas chat.' },

@@ -84,6 +84,7 @@ import { LOGIN_URL, SIGNUP_URL, WHATSAPP_URL } from '~/utils/links'
 
 const navLinks = [
   { to: '/#fitur', label: 'Fitur' },
+  { to: '/#harga', label: 'Harga' },
   { to: '/docs', label: 'Dokumentasi' },
   { to: '/tentang', label: 'Tentang' },
   { to: '/contact', label: 'Kontak' },

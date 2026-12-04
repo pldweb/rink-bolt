@@ -19,6 +19,11 @@
   body { @apply bg-white font-sans text-body text-ink antialiased; }
   :focus-visible { outline: 2px solid theme('colors.focus'); outline-offset: 2px; }
   .on-dark :focus-visible { outline-color: #fff; }
+  ::selection { background: theme('colors.brand.soft'); color: theme('colors.navy.DEFAULT'); }
+  .on-dark ::selection { background: theme('colors.brand.DEFAULT'); color: #fff; }
+  input, textarea { caret-color: theme('colors.brand.DEFAULT'); }
+  html { scrollbar-color: theme('colors.line') transparent; }
+  a { text-underline-offset: 3px; }
 }
 
 @layer components {
@@ -36,6 +41,13 @@
   .btn-outline { @apply border-[1.5px] border-control text-ink hover:bg-sunken; }
   .btn-on-dark { @apply border-[1.5px] border-white/60 text-white hover:bg-white/10; }
 }
+
+/* Satu momen gerak: kartu jadwal hero "mendarat" di samping inbox. Elemen tetap terlihat walau animasi tidak jalan. */
+@keyframes settle-in {
+  from { transform: translate3d(0, 14px, 0) scale(.98); box-shadow: 0 2px 6px rgb(3 40 56 / .08); }
+  to { transform: none; box-shadow: 0 18px 40px -12px rgb(3 40 56 / .35); }
+}
+.settle-in { animation: settle-in 900ms cubic-bezier(.16, 1, .3, 1) 250ms both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }

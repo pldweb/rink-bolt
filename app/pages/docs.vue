@@ -63,15 +63,15 @@
 
         <section id="api-auth" class="scroll-mt-28">
           <SectionHeading title="Autentikasi API" description="Untuk integrasi produksi, simpan API key di backend. Jangan tanam key dalam frontend, URL, source code publik, atau log." />
-          <div class="mt-6 space-y-5 text-sm leading-7 text-ink-muted"><p>Buat key di aplikasi RinkBolt melalui <strong class="text-ink">Settings → API Keys</strong>, lalu berikan scope minimum. Untuk mengirim pesan, gunakan <code>messages:send</code>.</p><CodeBlock>https://api.rinkbolt.web.id/api/v1
+          <div class="mt-6 space-y-5 text-sm leading-7 text-ink-muted"><p>Buat key di aplikasi RinkBolt melalui <strong class="text-ink">Settings → API Keys</strong>, lalu berikan scope minimum. Untuk mengirim pesan, gunakan <code>messages:send</code>.</p><pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm"><code>https://api.rinkbolt.web.id/api/v1
 
 GET /health
-Authorization: Bearer wz_...</CodeBlock><p>Autentikasi menerima header <code>Authorization: Bearer wz_...</code> atau <code>X-API-Key: wz_...</code>. Endpoint health dapat dipanggil tanpa API key untuk memeriksa konektivitas.</p><p>Ingin mencoba request tanpa menulis kode terlebih dahulu? Gunakan <a href="https://app.rinkbolt.web.id/settings/api-playground" class="font-semibold text-brand-ink underline decoration-brand underline-offset-4 hover:text-ink">API Playground</a> di aplikasi RinkBolt. API key hanya dipakai selama halaman tersebut terbuka.</p></div>
+Authorization: Bearer wz_...</code></pre><p>Autentikasi menerima header <code>Authorization: Bearer wz_...</code> atau <code>X-API-Key: wz_...</code>. Endpoint health dapat dipanggil tanpa API key untuk memeriksa konektivitas.</p><p>Ingin mencoba request tanpa menulis kode terlebih dahulu? Gunakan <a href="https://app.rinkbolt.web.id/settings/api-playground" class="font-semibold text-brand-ink underline decoration-brand underline-offset-4 hover:text-ink">API Playground</a> di aplikasi RinkBolt. API key hanya dipakai selama halaman tersebut terbuka.</p></div>
         </section>
 
         <section id="api-base-url" class="scroll-mt-28">
           <SectionHeading title="Base URL dan konektivitas" description="Tambahkan path endpoint pada base URL berikut. Jangan gunakan domain frontend sebagai alamat REST API." />
-          <CodeBlock class="mt-5">https://api.rinkbolt.web.id/api/v1</CodeBlock>
+          <pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-5"><code>https://api.rinkbolt.web.id/api/v1</code></pre>
           <p class="mt-5 text-sm leading-7 text-ink-muted">Uji <code>GET /health</code> tanpa credential terlebih dahulu. Health check yang sukses hanya memastikan API dapat dijangkau, bukan memastikan API key atau channel siap mengirim pesan.</p>
         </section>
 
@@ -83,16 +83,16 @@ Authorization: Bearer wz_...</CodeBlock><p>Autentikasi menerima header <code>Aut
 
         <section id="tools-curl" class="scroll-mt-28">
           <SectionHeading title="Tes dengan cURL" description="Jalankan dari terminal backend. Simpan RINKBOLT_API_KEY melalui environment atau secret manager Anda." />
-          <CodeBlock class="mt-5">curl --fail-with-body https://api.rinkbolt.web.id/api/v1/health
+          <pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-5"><code>curl --fail-with-body https://api.rinkbolt.web.id/api/v1/health
 
 # Memerlukan scope channels:read
 curl --fail-with-body https://api.rinkbolt.web.id/api/v1/channels \
-  -H "Authorization: Bearer $RINKBOLT_API_KEY"</CodeBlock>
+  -H "Authorization: Bearer $RINKBOLT_API_KEY"</code></pre>
         </section>
 
         <section id="tools-node" class="scroll-mt-28">
           <SectionHeading title="Integrasi Node.js" description="Gunakan fetch bawaan pada runtime Node.js yang mendukungnya; contoh ini berjalan di server, bukan browser." />
-          <CodeBlock class="mt-5">const response = await fetch('https://api.rinkbolt.web.id/api/v1/messages', {
+          <pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-5"><code>const response = await fetch('https://api.rinkbolt.web.id/api/v1/messages', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.RINKBOLT_API_KEY}`,
@@ -106,27 +106,27 @@ curl --fail-with-body https://api.rinkbolt.web.id/api/v1/channels \
 })
 const body = await response.text()
 if (!response.ok) throw new Error(`RinkBolt HTTP ${response.status}`)
-// Parse body sesuai respons API; jangan log credential atau data pribadi.</CodeBlock>
+// Parse body sesuai respons API; jangan log credential atau data pribadi.</code></pre>
         </section>
 
         <section id="api-send-message" class="scroll-mt-28">
           <SectionHeading title="Kirim pesan teks" description="Satu endpoint terpadu menangani teks, media, lokasi, kontak, reaction, dan sticker." />
           <div class="mt-6 flex flex-wrap items-center gap-3 text-sm"><span class="rounded-sm bg-success-soft px-2 py-1 font-mono font-bold text-success">POST</span><code class="font-semibold text-ink">/messages</code><span class="text-ink-subtle">Scope: <code>messages:send</code></span></div>
-          <CodeBlock class="mt-5">curl -X POST https://api.rinkbolt.web.id/api/v1/messages \
+          <pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-5"><code>curl -X POST https://api.rinkbolt.web.id/api/v1/messages \
   -H "Authorization: Bearer $RINKBOLT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "from": "wzp_abc123",
     "to": "628123456789",
     "content": { "type": "text", "text": "Halo dari RinkBolt" }
-  }'</CodeBlock>
+  }'</code></pre>
           <div class="mt-5 grid gap-5 border-y border-line py-5 text-sm leading-6 text-ink-muted sm:grid-cols-2"><p><strong class="text-ink">from</strong><br />ID channel Anda. Channel produksi RinkBolt memakai format <code>wzp_…</code>.</p><p><strong class="text-ink">to</strong><br />Nomor dengan kode negara, tanpa tanda <code>+</code>, 10–20 karakter.</p><p><strong class="text-ink">content</strong><br />Untuk media, gunakan URL publik HTTPS di dalam object <code>image</code>, <code>video</code>, <code>audio</code>, atau <code>document</code>.</p><p><strong class="text-ink">respons</strong><br />Request berhasil mengembalikan <code>201</code> dengan ID dan status pesan. Simpan ID tersebut bila ingin memeriksa status.</p></div>
         </section>
 
         <section v-for="message in mediaMessages" :id="message.id" :key="message.id" class="scroll-mt-28">
           <SectionHeading :title="message.title" :description="message.description" />
           <p class="mt-5 text-sm text-ink-muted"><code>POST /messages</code> · Scope <code>messages:send</code></p>
-          <CodeBlock class="mt-5">{{ JSON.stringify({ from: 'wzp_abc123', to: '628123456789', content: message.content }, null, 2) }}</CodeBlock>
+          <pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-5"><code>{{ JSON.stringify({ from: 'wzp_abc123', to: '628123456789', content: message.content }, null, 2) }}</code></pre>
           <p class="mt-5 text-sm leading-7 text-ink-muted">Kirim JSON ini dengan header autentikasi dan Content-Type: application/json seperti contoh pesan teks. Ganti URL contoh dengan file HTTPS publik yang dapat diunduh penyedia channel. Dukungan format dan ukuran media mengikuti channel yang digunakan.</p>
         </section>
 
@@ -138,7 +138,7 @@ if (!response.ok) throw new Error(`RinkBolt HTTP ${response.status}`)
         <section v-for="resource in resourceGuides" :id="resource.id" :key="resource.id" class="scroll-mt-28">
           <SectionHeading :title="resource.title" :description="resource.description" />
           <p class="mt-5 text-sm text-ink-muted">Scope minimum untuk contoh ini: <code>{{ resource.scope }}</code>. Resource yang terlihat mengikuti workspace API key.</p>
-          <CodeBlock class="mt-5">{{ `curl --fail-with-body https://api.rinkbolt.web.id/api/v1/${resource.path} \\\n  -H "Authorization: Bearer $RINKBOLT_API_KEY"` }}</CodeBlock>
+          <pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-5"><code>{{ `curl --fail-with-body https://api.rinkbolt.web.id/api/v1/${resource.path} \\\n  -H "Authorization: Bearer $RINKBOLT_API_KEY"` }}</code></pre>
           <p class="mt-5 text-sm leading-7 text-ink-muted">{{ resource.note }}</p>
         </section>
 
@@ -151,10 +151,10 @@ if (!response.ok) throw new Error(`RinkBolt HTTP ${response.status}`)
 
         <section id="webhook-setup" class="scroll-mt-28"><SectionHeading title="Siapkan endpoint webhook" description="Endpoint harus dapat dijangkau dari internet melalui HTTPS dan tidak boleh melakukan redirect." /><ol class="mt-6 divide-y divide-line border-y border-line"><li v-for="(step, index) in webhookSteps" :key="step.title" class="grid gap-3 py-5 sm:grid-cols-[2rem_1fr]"><span class="font-mono text-sm font-bold text-brand-ink">0{{ index + 1 }}</span><div><h3 class="font-bold text-ink">{{ step.title }}</h3><p class="mt-1 text-sm leading-6 text-ink-muted">{{ step.description }}</p></div></li></ol></section>
 
-        <section id="webhook-signature" class="scroll-mt-28"><SectionHeading title="Verifikasi signature" description="Validasi setiap delivery sebelum memproses payload. Signing Secret webhook berbeda dari API key." /><CodeBlock class="mt-6">X-Webhook-Event: messages
+        <section id="webhook-signature" class="scroll-mt-28"><SectionHeading title="Verifikasi signature" description="Validasi setiap delivery sebelum memproses payload. Signing Secret webhook berbeda dari API key." /><pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-6"><code>X-Webhook-Event: messages
 X-Webhook-Delivery-Id: evt_...
 X-Webhook-Timestamp: 1758537600
-X-Webhook-Signature: t=1758537600,v1=&lt;hmac-sha256&gt;</CodeBlock><p class="mt-5 text-sm leading-7 text-ink-muted">Signature dibuat dari <code>&lt;timestamp&gt;.&lt;raw request body&gt;</code>. Ambil raw body sebelum parsing JSON, tolak timestamp yang lebih dari lima menit, lalu gunakan <code>eventId</code> sebagai kunci idempotency agar delivery ulang tidak diproses dua kali.</p><CodeBlock class="mt-5">import crypto from 'node:crypto'
+X-Webhook-Signature: t=1758537600,v1=&lt;hmac-sha256&gt;</code></pre><p class="mt-5 text-sm leading-7 text-ink-muted">Signature dibuat dari <code>&lt;timestamp&gt;.&lt;raw request body&gt;</code>. Ambil raw body sebelum parsing JSON, tolak timestamp yang lebih dari lima menit, lalu gunakan <code>eventId</code> sebagai kunci idempotency agar delivery ulang tidak diproses dua kali.</p><pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-5"><code>import crypto from 'node:crypto'
 
 const expected = crypto
   .createHmac('sha256', process.env.RINKBOLT_WEBHOOK_SECRET)
@@ -163,17 +163,32 @@ const expected = crypto
 
 const valid = crypto.timingSafeEqual(
   Buffer.from(expected), Buffer.from(receivedSignature),
-)</CodeBlock></section>
+)</code></pre></section>
 
-        <section id="webhook-events" class="scroll-mt-28"><SectionHeading title="Event dan payload" description="Pilih hanya event yang digunakan backend Anda. Event messages mencakup pesan masuk dan pembaruan status pesan." /><CodeBlock class="mt-6">{
+        <section id="webhook-events" class="scroll-mt-28"><SectionHeading title="Event dan payload" description="Pilih hanya event yang digunakan backend Anda. Event messages mencakup pesan masuk dan pembaruan status pesan." /><pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-6"><code>{
   "eventId": "evt_...",
   "field": "messages",
   "from": "wzp_abc123",
   "payload": { "messages": [] },
   "timestamp": "2026-09-28T07:30:00.000Z"
-}</CodeBlock><p class="mt-5 text-sm leading-7 text-ink-muted">Payload adalah object event dari WhatsApp. Event lain dapat mencakup perubahan template, flow, panggilan, kualitas nomor, atau pembaruan akun. Parse berdasarkan <code>field</code>, bukan dengan menganggap semua payload memiliki struktur yang sama.</p></section>
+}</code></pre><p class="mt-5 text-sm leading-7 text-ink-muted">Payload adalah object event dari WhatsApp. Event lain dapat mencakup perubahan template, flow, panggilan, kualitas nomor, atau pembaruan akun. Parse berdasarkan <code>field</code>, bukan dengan menganggap semua payload memiliki struktur yang sama.</p></section>
 
         <section id="webhook-retries" class="scroll-mt-28"><SectionHeading title="Retry dan kegagalan delivery" description="Balas 2xx dalam maksimal 15 detik setelah event tersimpan. Lakukan pekerjaan berat secara asynchronous di sistem Anda." /><div class="mt-6 space-y-4 text-sm leading-7 text-ink-muted"><p>Delivery gagal dapat dicoba ulang otomatis. Kegagalan berulang dapat menghentikan delivery sementara melalui circuit breaker untuk melindungi endpoint Anda.</p><p>Gunakan riwayat delivery di detail webhook pada aplikasi RinkBolt untuk melihat status, respons endpoint, dan menjalankan retry manual setelah penyebabnya diperbaiki.</p></div></section>
+
+        <section id="mcp-overview" class="scroll-mt-28"><SectionHeading title="Hubungkan agen AI (MCP)" description="RinkBolt punya endpoint Model Context Protocol, jadi agen AI seperti Claude, Hermes, Grok, atau agen buatan Anda bisa posting ke Instagram, Threads, TikTok, dan YouTube, membaca insight, serta membaca dan membalas komentar." /><ul class="mt-6 divide-y divide-line border-y border-line text-sm leading-6 text-ink-muted"><li class="py-4"><strong class="text-ink">Endpoint:</strong> <code>https://api.rinkbolt.web.id/api/mcp</code> (Streamable HTTP).</li><li class="py-4"><strong class="text-ink">Autentikasi:</strong> API key dari <strong>Developer → API keys</strong>, dikirim sebagai <code>Authorization: Bearer wz_...</code>.</li><li class="py-4"><strong class="text-ink">Pesan WhatsApp:</strong> kirim lewat REST API <code>POST /api/v1/messages</code> dan terima lewat webhook; MCP fokus ke posting, insight, dan komentar.</li></ul></section>
+
+        <section id="mcp-scopes" class="scroll-mt-28"><SectionHeading title="Pilih scope dengan hati-hati" description="Tidak ada tahap draf: alat tulis langsung memposting atau berkomentar secara publik. Scope API key adalah satu-satunya pengaman, jadi beri agen hanya yang ia perlukan." /><ul class="mt-6 divide-y divide-line border-y border-line"><li v-for="scope in mcpScopes" :key="scope.name" class="grid gap-2 py-4 text-sm leading-6 sm:grid-cols-[11rem_1fr]"><code class="font-semibold text-ink">{{ scope.name }}</code><span class="text-ink-muted">{{ scope.desc }}</span></li></ul></section>
+
+        <section id="mcp-clients" class="scroll-mt-28"><SectionHeading title="Contoh menyambungkan" description="Klien MCP apa pun yang mendukung HTTP dan header kustom bisa dipakai dengan cara yang sama." /><h3 class="mt-6 font-bold text-ink">Claude Code</h3><pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-3"><code>claude mcp add --transport http rinkbolt https://api.rinkbolt.web.id/api/mcp \
+  --header "Authorization: Bearer $RINKBOLT_KEY"</code></pre><h3 class="mt-6 font-bold text-ink">Hermes (~/.hermes/config.yaml)</h3><pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-3"><code>mcp_servers:
+  rinkbolt:
+    url: "https://api.rinkbolt.web.id/api/mcp"
+    headers:
+      Authorization: "Bearer ${RINKBOLT_KEY}"</code></pre><h3 class="mt-6 font-bold text-ink">Tes endpoint</h3><pre class="overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm mt-3"><code>curl -s https://api.rinkbolt.web.id/api/mcp \
+  -H "Authorization: Bearer $RINKBOLT_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre><p class="mt-4 text-sm leading-6 text-ink-muted">Simpan API key di environment agen, bukan di file konfigurasi yang ikut dibagikan.</p></section>
 
         <section id="security" class="scroll-mt-28"><SectionHeading title="Checklist keamanan sebelum go-live" description="Kredensial adalah batas akses integrasi Anda; perlakukan sebagai secret produksi." /><ul class="mt-6 divide-y divide-line border-y border-line"><li v-for="item in securityChecklist" :key="item" class="flex gap-3 py-4 text-sm leading-6 text-ink-muted"><ShieldCheck class="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />{{ item }}</li></ul></section>
 
@@ -189,7 +204,7 @@ const valid = crypto.timingSafeEqual(
 import { ArrowRight, ChevronDown, LogIn, Search, Send, ShieldCheck, Webhook } from 'lucide-vue-next'
 import { defineComponent, h, onBeforeUnmount, onMounted } from 'vue'
 
-useSeoMeta({ title: 'Dokumentasi Developer — RinkBolt', description: 'Panduan REST API dan webhook RinkBolt: autentikasi, kirim pesan, resource, verifikasi signature, dan retry.', ogTitle: 'Dokumentasi Developer — RinkBolt', ogDescription: 'Panduan REST API dan webhook RinkBolt: autentikasi, kirim pesan, resource, verifikasi signature, dan retry.' })
+useSeoMeta({ title: 'Dokumentasi Developer — RinkBolt', description: 'Panduan REST API, webhook, dan MCP untuk agen AI di RinkBolt: autentikasi, kirim pesan, resource, verifikasi signature, dan retry.', ogTitle: 'Dokumentasi Developer — RinkBolt', ogDescription: 'Panduan REST API dan webhook RinkBolt: autentikasi, kirim pesan, resource, verifikasi signature, dan retry.' })
 
 const search = ref('')
 const searchInput = ref<HTMLInputElement | null>(null)
@@ -207,6 +222,13 @@ const resourceGuides = [
   { id: 'api-campaigns', title: 'Campaign', path: 'campaigns', scope: 'campaigns:read', description: 'Baca campaign workspace tanpa memicu pengiriman.', note: 'GET /campaigns/:id/stats membaca statistik. Membuat atau menjalankan campaign adalah operasi terpisah dengan scope campaigns:write; membaca daftar tidak menjalankan campaign.' },
   { id: 'api-templates', title: 'Template', path: 'templates', scope: 'templates:read', description: 'Baca template yang tersedia pada workspace.', note: 'Operasi penulisan memerlukan templates:write. Endpoint pengelolaan template bukan contoh pengiriman template melalui POST /messages.' },
 ]
+const mcpScopes = [
+  { name: 'social:read', desc: 'Melihat akun terhubung, daftar postingan, utas, dan media.' },
+  { name: 'social:publish', desc: 'Membuat dan membatalkan postingan atau utas, mengunggah media, memasang thumbnail YouTube.' },
+  { name: 'insights:read', desc: 'Membaca insight akun dan tiap postingan.' },
+  { name: 'engagement:read', desc: 'Membaca dan menyinkronkan komentar.' },
+  { name: 'engagement:reply', desc: 'Membalas komentar atau berkomentar di postingan.' },
+]
 const navigation = [
   { title: 'Mulai di sini', items: [{ id: 'overview', title: 'Pengenalan' }, { id: 'quickstart', title: 'Quickstart & workspace' }, { id: 'api-auth', title: 'API key & autentikasi' }, { id: 'api-base-url', title: 'Base URL & konektivitas' }] },
   { title: 'Tools & integrasi', items: [{ id: 'api-playground', title: 'API Playground' }, { id: 'tools-curl', title: 'Tes dengan cURL' }, { id: 'tools-node', title: 'Integrasi Node.js' }] },
@@ -214,6 +236,7 @@ const navigation = [
   { title: 'Referensi resource', items: [{ id: 'api-resources', title: 'Endpoint & scope' }, ...resourceGuides.map(({ id, title }) => ({ id, title }))] },
   { title: 'Troubleshooting API', items: [{ id: 'api-errors', title: 'Kode error & penanganan' }] },
   { title: 'Webhook', items: [{ id: 'webhook-overview', title: 'Overview' }, { id: 'webhook-setup', title: 'Setup endpoint' }, { id: 'webhook-signature', title: 'Verifikasi signature' }, { id: 'webhook-events', title: 'Event dan payload' }, { id: 'webhook-retries', title: 'Retry dan kegagalan' }] },
+  { title: 'Agen AI (MCP)', items: [{ id: 'mcp-overview', title: 'Hubungkan agen AI' }, { id: 'mcp-scopes', title: 'Scope API key' }, { id: 'mcp-clients', title: 'Contoh Claude & Hermes' }] },
   { title: 'Konsep', items: [{ id: 'security', title: 'Keamanan integrasi' }, { id: 'help', title: 'Bantuan' }] },
 ]
 const openGroups = ref(navigation.map((group) => group.title))
@@ -260,5 +283,4 @@ onMounted(() => {
 })
 onBeforeUnmount(() => { observer?.disconnect(); window.removeEventListener('keydown', focusSearch) })
 const SectionHeading = defineComponent({ props: { title: { type: String, required: true }, description: { type: String, required: true } }, setup(props) { return () => h('div', [h('h2', { class: 'text-2xl font-bold tracking-tight text-ink' }, props.title), h('p', { class: 'mt-2 max-w-2xl leading-7 text-ink-muted' }, props.description)]) } })
-const CodeBlock = defineComponent({ setup(_, { slots }) { return () => h('pre', { class: 'overflow-x-auto rounded-lg bg-navy-deep p-5 text-xs leading-6 text-white sm:text-sm' }, [h('code', slots.default?.())]) } })
 </script>
