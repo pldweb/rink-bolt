@@ -13,7 +13,7 @@
             Semua chat pelanggan, <span class="text-brand-light">satu inbox.</span>
           </h1>
           <p class="mt-5 max-w-[34rem] text-body-lg text-on-navy">
-            Balas WhatsApp, Instagram, dan Threads bareng tim, kirim broadcast yang terasa personal, dan jadwalkan konten ke YouTube, TikTok, Instagram, dan Threads dari satu workspace.
+            Balas WhatsApp, Instagram, dan Threads bareng tim, kirim broadcast yang terasa personal, lalu jadwalkan konten ke Instagram, Threads, TikTok, dan YouTube dan pantau hasilnya dari satu workspace.
           </p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
             <a :href="SIGNUP_URL" class="btn btn-primary btn-lg">Coba gratis <ArrowRight class="h-5 w-5" aria-hidden="true" /></a>
@@ -79,11 +79,54 @@
       </div>
     </section>
 
+    <!-- Posting otomatis ke banyak sosmed -->
+    <section id="posting" class="section scroll-mt-16 border-t border-line">
+      <div class="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div class="min-w-0 lg:col-span-6">
+          <p class="eyebrow">Posting otomatis</p>
+          <h2 class="section-title">Bukan cuma chat. Konten ke empat sosmed juga beres dari sini.</h2>
+          <p class="section-lead">Tulis sekali, jadwalkan ke Instagram, Threads, TikTok, dan YouTube, lalu lihat mana yang paling ramai. Tim kamu tidak perlu login ke tiap aplikasi.</p>
+          <ul class="mt-8 space-y-5">
+            <li v-for="p in postingFeatures" :key="p.title" class="flex gap-4">
+              <component :is="p.icon" class="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" aria-hidden="true" />
+              <div>
+                <h3 class="text-body font-semibold text-ink">{{ p.title }}</h3>
+                <p class="mt-1 text-body-sm text-ink-muted">{{ p.desc }}</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="min-w-0 lg:col-span-6">
+          <div class="rounded-xl bg-sunken p-5 sm:p-6" aria-label="Contoh jadwal konten minggu ini">
+            <div class="flex items-center justify-between">
+              <p class="text-label text-ink">Jadwal konten</p>
+              <p class="text-caption text-ink-subtle">Contoh tampilan</p>
+            </div>
+            <ul class="mt-4 space-y-3">
+              <li v-for="item in schedulePreview" :key="item.title" class="flex items-center gap-3 rounded-lg bg-white p-3 sm:p-4">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-caption font-semibold text-white">{{ item.short }}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-body-sm font-semibold text-ink">{{ item.title }}</span>
+                  <span class="block text-caption text-ink-subtle">{{ item.platform }} · {{ item.time }}</span>
+                </span>
+                <span class="shrink-0 rounded-full px-2.5 py-1 text-caption font-semibold" :class="item.done ? 'bg-success-soft text-success' : 'bg-brand-soft text-brand-ink'">{{ item.status }}</span>
+              </li>
+            </ul>
+            <div class="mt-5 rounded-lg bg-white p-4">
+              <p class="text-label text-ink">Jam terbaik minggu ini</p>
+              <p class="mt-1 text-body-sm text-ink-muted">Kamis 19.00 WIB, rata-rata interaksi paling tinggi dari 90 hari terakhir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Komentar & insight Instagram/Threads -->
     <section id="komentar" class="section scroll-mt-16 border-t border-line">
       <div class="container-page">
         <div class="max-w-[40rem]">
-          <p class="eyebrow">Instagram &amp; Threads · segera hadir</p>
+          <p class="eyebrow">Instagram &amp; Threads</p>
           <h2 class="section-title">Komentar di post kamu, ikut masuk ke inbox.</h2>
           <p class="section-lead">Bukan cuma DM. Komentar Instagram dan Threads bisa dibalas, diatur, dan dibaca datanya dari RinkBolt.</p>
         </div>
@@ -154,14 +197,14 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowRight, BarChart3, CalendarClock, Check, CheckCheck, EyeOff, Inbox, LayoutTemplate, MessageCircle, MessagesSquare, Users, Webhook, Zap } from 'lucide-vue-next'
+import { ArrowRight, BarChart3, Bot, CalendarClock, CalendarDays, Check, CheckCheck, EyeOff, Images, Inbox, LayoutTemplate, MessageCircle, MessagesSquare, Send, Users, Webhook, Zap } from 'lucide-vue-next'
 import { SIGNUP_URL, WHATSAPP_URL } from '~/utils/links'
 
 useSeoMeta({
-  title: 'RinkBolt — Inbox WhatsApp, Instagram & Threads resmi Meta',
-  description: 'Balas chat WhatsApp, Instagram, dan Threads bareng tim, kirim broadcast, upload konten ke YouTube, TikTok, Instagram, dan Threads, dan kelola pelanggan dari satu workspace.',
+  title: 'RinkBolt — Inbox WhatsApp & Instagram plus posting otomatis ke 4 sosmed',
+  description: 'Balas chat WhatsApp, Instagram, dan Threads bareng tim, kirim broadcast, jadwalkan posting ke Instagram, Threads, TikTok, dan YouTube, dan lihat insight-nya dari satu workspace.',
   ogTitle: 'RinkBolt — Semua chat pelanggan, satu inbox',
-  ogDescription: 'Inbox bersama, broadcast terjadwal, dan CRM di atas WhatsApp Business Platform resmi Meta.',
+  ogDescription: 'Inbox bersama, broadcast, posting terjadwal ke 4 sosmed, dan insight di atas jalur resmi Meta.',
 })
 
 const heroPoints = ['Jalur resmi Meta', 'Nomor tetap milikmu', 'Didampingi tim lokal']
@@ -171,8 +214,23 @@ const features = [
   { icon: Inbox, title: 'Inbox bersama', desc: 'Satu kotak masuk untuk WhatsApp, Instagram, dan Threads. Bagi percakapan ke anggota tim tanpa saling tumpang tindih.' },
   { icon: Users, title: 'Kontak & segmen', desc: 'Impor, beri label, dan kelompokkan pelanggan supaya pesan sampai ke orang yang tepat.' },
   { icon: LayoutTemplate, title: 'Template pesan', desc: 'Kelola template teks, gambar, dokumen, dan video yang sudah disetujui Meta.' },
-  { icon: CalendarClock, title: 'Upload konten ke 4 platform', desc: 'Unggah video dan foto ke YouTube, TikTok, Instagram, dan Threads, atur jadwal tayangnya, lalu pantau insight dari workspace yang sama.' },
+  { icon: CalendarClock, title: 'Posting ke 4 sosmed', desc: 'Jadwalkan foto, video, dan utas ke Instagram, Threads, TikTok, dan YouTube, lalu pantau insight-nya. Lihat bagian Posting otomatis di bawah.' },
   { icon: Webhook, title: 'API & webhook', desc: 'Sambungkan toko online, ERP, atau aplikasi internalmu.' },
+]
+
+const postingFeatures = [
+  { icon: Send, title: 'Satu form, empat platform', desc: 'Foto, carousel, dan Reels ke Instagram; postingan dan utas ke Threads; video ke TikTok dan YouTube. Jadwalkan jam tayangnya atau terbitkan saat itu juga.' },
+  { icon: CalendarDays, title: 'Kalender konten', desc: 'Lihat semua jadwal per hari dalam satu kalender, geser kalau rencana berubah.' },
+  { icon: Images, title: 'Media sekali unggah', desc: 'Simpan foto dan video di Media, lengkap dengan thumbnail, lalu pakai lagi untuk postingan berikutnya.' },
+  { icon: BarChart3, title: 'Tarik insight otomatis', desc: 'Reach, views, likes, dan komentar tiap post dikumpulkan sendiri. Kelihatan post terbaik dan jam terbaik, plus ringkasan ke email tiap Senin.' },
+  { icon: Bot, title: 'Bisa disuruh asisten AI', desc: 'Sambungkan lewat API atau MCP supaya asisten AI dan sistemmu bisa membuat jadwal posting dan membaca insight tanpa buka dashboard.' },
+]
+
+const schedulePreview = [
+  { short: 'IG', title: 'Promo akhir pekan · carousel 5 foto', platform: 'Instagram', time: 'Jumat 19.00', status: 'Terjadwal', done: false },
+  { short: 'TH', title: 'Tips memilih paket · utas 4 postingan', platform: 'Threads', time: 'Sabtu 08.30', status: 'Terjadwal', done: false },
+  { short: 'TT', title: 'Behind the scene produksi', platform: 'TikTok', time: 'Kemarin 20.00', status: 'Terbit', done: true },
+  { short: 'YT', title: 'Review produk terbaru', platform: 'YouTube', time: 'Kemarin 16.00', status: 'Terbit', done: true },
 ]
 
 const commentFeatures = [
