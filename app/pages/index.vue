@@ -83,6 +83,28 @@
       </div>
     </section>
 
+    <!-- Video showcase (dibuat di repo eksperimen-claude-motion, vo/2026-12-04-showcase-rinkbolt) -->
+    <section id="video" class="section scroll-mt-16">
+      <div class="container-page">
+        <div class="mx-auto max-w-[40rem] text-center">
+          <p class="eyebrow">Lihat cara kerjanya</p>
+          <h2 class="section-title">RinkBolt dalam 50 detik.</h2>
+          <p class="section-lead">Jadwal posting, insight, komentar otomatis, sampai asisten AI, semuanya dari satu tempat.</p>
+        </div>
+        <div class="mx-auto mt-10 max-w-[64rem] overflow-hidden rounded-xl border border-line bg-sunken shadow-[0_40px_80px_-40px_rgba(3,40,56,0.35)]">
+          <video
+            class="block aspect-video w-full"
+            src="/video/showcase-rinkbolt.mp4"
+            poster="/video/showcase-rinkbolt.jpg"
+            controls
+            playsinline
+            preload="none"
+            aria-label="Video showcase RinkBolt: jadwal posting, insight, komentar otomatis, dan asisten AI"
+          />
+        </div>
+      </div>
+    </section>
+
     <!-- Fitur -->
     <section id="fitur" class="section scroll-mt-16">
       <div class="container-page">
