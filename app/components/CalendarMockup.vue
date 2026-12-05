@@ -35,10 +35,10 @@ interface Post { platform: Platform, time: string, title: string, done?: boolean
 
 const days: { label: string, date: number, today?: boolean, posts: Post[] }[] = [
   { label: 'Sen', date: 8, posts: [{ platform: 'instagram', time: '09.00', title: 'Menu minggu ini', done: true }, { platform: 'threads', time: '12.00', title: 'Tanya jawab', done: true }] },
-  { label: 'Sel', date: 9, posts: [{ platform: 'tiktok', time: '19.00', title: 'Behind the scene', done: true }] },
+  { label: 'Sel', date: 9, posts: [{ platform: 'youtube', time: '19.00', title: 'Behind the scene', done: true }] },
   { label: 'Rab', date: 10, today: true, posts: [{ platform: 'youtube', time: '16.00', title: 'Review produk' }, { platform: 'instagram', time: '19.00', title: 'Reels promo' }] },
   { label: 'Kam', date: 11, posts: [{ platform: 'threads', time: '08.30', title: 'Utas tips (4)' }] },
-  { label: 'Jum', date: 12, posts: [{ platform: 'instagram', time: '19.00', title: 'Carousel diskon' }, { platform: 'tiktok', time: '20.00', title: 'Tren minggu ini' }] },
+  { label: 'Jum', date: 12, posts: [{ platform: 'instagram', time: '19.00', title: 'Carousel diskon' }, { platform: 'threads', time: '20.00', title: 'Tren minggu ini' }] },
   { label: 'Sab', date: 13, posts: [{ platform: 'youtube', time: '10.00', title: 'Tutorial singkat' }] },
   { label: 'Min', date: 14, posts: [{ platform: 'threads', time: '19.00', title: 'Rekap mingguan' }] },
 ]

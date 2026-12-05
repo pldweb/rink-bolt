@@ -13,7 +13,7 @@
             WhatsApp resmi + auto-posting sosmed, <span class="text-brand-light">satu dashboard.</span>
           </h1>
           <p class="mt-5 max-w-[36rem] text-body-lg text-on-navy">
-            Balas dan broadcast lewat WhatsApp Business API resmi tanpa takut nomor diblokir. Jadwalkan konten ke Instagram, Threads, TikTok, dan YouTube, lalu pantau insight-nya dari tempat yang sama.
+            Balas dan broadcast lewat WhatsApp Business API resmi tanpa takut nomor diblokir. Jadwalkan konten ke Instagram, Threads, dan YouTube, lalu pantau insight-nya dari tempat yang sama. TikTok segera hadir.
           </p>
           <div class="mt-7 grid gap-3 sm:grid-cols-2">
             <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
@@ -77,6 +77,7 @@
           <ul class="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
             <li v-for="name in allPlatforms" :key="name" class="flex items-center gap-2 text-label text-ink">
               <PlatformLogo :name="name" class="h-6 w-6" />{{ platformLabel[name] }}
+              <span v-if="name === 'tiktok'" class="rounded-full border border-line bg-white px-2 py-0.5 text-caption text-ink-muted">Segera</span>
             </li>
           </ul>
         </div>
@@ -141,7 +142,7 @@
         <div class="min-w-0 lg:col-span-6">
           <p class="eyebrow">Posting otomatis</p>
           <h2 class="section-title">Bukan cuma chat. Konten ke empat sosmed juga beres dari sini.</h2>
-          <p class="section-lead">Tulis sekali, jadwalkan ke Instagram, Threads, TikTok, dan YouTube, lalu lihat mana yang paling ramai. Tim kamu tidak perlu login ke tiap aplikasi.</p>
+          <p class="section-lead">Tulis sekali, jadwalkan ke Instagram, Threads, dan YouTube, lalu lihat mana yang paling ramai. TikTok segera hadir. Tim kamu tidak perlu login ke tiap aplikasi.</p>
           <ul class="mt-8 space-y-5">
             <li v-for="p in postingFeatures" :key="p.title" class="flex gap-4">
               <component :is="p.icon" class="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" aria-hidden="true" />
@@ -191,11 +192,11 @@
               <p class="text-caption text-ink-subtle">Contoh percakapan</p>
             </div>
             <div class="mt-5 space-y-3">
-              <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-navy px-4 py-3 text-body-sm text-white">Jadwalkan video promo ini ke TikTok dan Instagram besok jam 7 malam, terus kasih tahu post mana yang paling ramai minggu ini.</p>
+              <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-navy px-4 py-3 text-body-sm text-white">Jadwalkan video promo ini ke YouTube dan Instagram besok jam 7 malam, terus kasih tahu post mana yang paling ramai minggu ini.</p>
               <div class="max-w-[90%] rounded-2xl rounded-bl-md bg-sunken px-4 py-3 text-body-sm text-ink">
                 <p>Siap. Sudah aku jadwalkan lewat RinkBolt:</p>
                 <ul class="mt-2 space-y-1.5">
-                  <li class="flex items-center gap-2"><PlatformLogo name="tiktok" class="h-4 w-4" />TikTok · Besok 19.00</li>
+                  <li class="flex items-center gap-2"><PlatformLogo name="youtube" class="h-4 w-4" />YouTube · Besok 19.00</li>
                   <li class="flex items-center gap-2"><PlatformLogo name="instagram" class="h-4 w-4" />Instagram Reels · Besok 19.00</li>
                 </ul>
                 <p class="mt-2">Post paling ramai minggu ini: carousel "Promo akhir pekan" di Instagram, reach naik 38% dari minggu lalu.</p>
@@ -325,31 +326,31 @@ import { SIGNUP_URL, WHATSAPP_URL } from '~/utils/links'
 
 useSeoMeta({
   title: 'RinkBolt — Inbox WhatsApp & Instagram plus posting otomatis ke 4 sosmed',
-  description: 'Balas chat WhatsApp, Instagram, dan Threads bareng tim, kirim broadcast, jadwalkan posting ke Instagram, Threads, TikTok, dan YouTube, dan lihat insight-nya dari satu workspace.',
+  description: 'Balas chat WhatsApp, Instagram, dan Threads bareng tim, kirim broadcast, jadwalkan posting ke Instagram, Threads, dan YouTube, dan lihat insight-nya dari satu workspace.',
   ogTitle: 'RinkBolt — Semua chat pelanggan, satu inbox',
   ogDescription: 'Inbox bersama, broadcast, posting terjadwal ke 4 sosmed, dan insight di atas jalur resmi Meta.',
 })
 
 const heroPoints = ['Jalur resmi Meta', 'Nomor tetap milikmu', 'Siap dipakai agen AI', 'Didampingi tim lokal']
-const socials = ['instagram', 'threads', 'tiktok', 'youtube'] as const
+const socials = ['instagram', 'threads', 'youtube'] as const
 const allPlatforms = ['whatsapp', 'instagram', 'threads', 'tiktok', 'youtube'] as const
 const platformLabel = { whatsapp: 'WhatsApp', instagram: 'Instagram', threads: 'Threads', tiktok: 'TikTok', youtube: 'YouTube' } as const
 const heroSchedule = [
   { name: 'instagram', title: 'Promo akhir pekan', time: '19.00' },
   { name: 'threads', title: 'Utas tips memilih paket', time: '20.30' },
-  { name: 'tiktok', title: 'Behind the scene', time: '21.00' },
+  { name: 'youtube', title: 'Behind the scene', time: '21.00' },
 ] as const
 
 const features = [
   { icon: Inbox, title: 'Inbox bersama', desc: 'Satu kotak masuk untuk WhatsApp, Instagram, dan Threads. Bagi percakapan ke anggota tim tanpa saling tumpang tindih.' },
   { icon: Users, title: 'Kontak & segmen', desc: 'Impor, beri label, dan kelompokkan pelanggan supaya pesan sampai ke orang yang tepat.' },
   { icon: LayoutTemplate, title: 'Template pesan', desc: 'Kelola template teks, gambar, dokumen, dan video yang sudah disetujui Meta.' },
-  { icon: CalendarClock, title: 'Posting ke 4 sosmed', desc: 'Jadwalkan foto, video, dan utas ke Instagram, Threads, TikTok, dan YouTube, lalu pantau insight-nya. Lihat bagian Posting otomatis di bawah.' },
+  { icon: CalendarClock, title: 'Posting ke 3 sosmed', desc: 'Jadwalkan foto, video, dan utas ke Instagram, Threads, dan YouTube, lalu pantau insight-nya. TikTok segera hadir. Lihat bagian Posting otomatis di bawah.' },
   { icon: Webhook, title: 'API & webhook', desc: 'Sambungkan toko online, ERP, atau aplikasi internalmu.' },
 ]
 
 const postingFeatures = [
-  { icon: Send, title: 'Satu form, empat platform', desc: 'Foto, carousel, dan Reels ke Instagram; postingan dan utas ke Threads; video ke TikTok dan YouTube. Jadwalkan jam tayangnya atau terbitkan saat itu juga.' },
+  { icon: Send, title: 'Satu form, tiga platform', desc: 'Foto, carousel, dan Reels ke Instagram; postingan dan utas ke Threads; video ke YouTube. TikTok segera hadir. Jadwalkan jam tayangnya atau terbitkan saat itu juga.' },
   { icon: CalendarDays, title: 'Kalender konten', desc: 'Lihat semua jadwal per hari dalam satu kalender, geser kalau rencana berubah.' },
   { icon: Images, title: 'Media sekali unggah', desc: 'Simpan foto dan video di Media, lengkap dengan thumbnail, lalu pakai lagi untuk postingan berikutnya.' },
   { icon: BarChart3, title: 'Tarik insight otomatis', desc: 'Reach, views, likes, dan komentar tiap post dikumpulkan sendiri. Kelihatan post terbaik dan jam terbaik, plus ringkasan ke email tiap Senin.' },
@@ -364,7 +365,7 @@ const agents = [
   { name: 'Agen MCP lainnya', logo: 'mcp' },
 ] as const
 const agentAbilities = [
-  'Membuat dan membatalkan jadwal posting ke Instagram, Threads, TikTok, dan YouTube, termasuk utas Threads.',
+  'Membuat dan membatalkan jadwal posting ke Instagram, Threads, dan YouTube, termasuk utas Threads.',
   'Mengunggah media, memasang thumbnail YouTube, dan membaca daftar postingan.',
   'Membaca insight akun dan tiap postingan untuk bikin laporan.',
   'Membaca dan membalas komentar di inbox Engagement.',
@@ -381,7 +382,7 @@ const commentFeatures = [
 const fallbackPlans = [
   {
     name: 'Hemat', price: 'Rp20rb', for: 'Untuk usaha atau kreator yang dikelola sendiri.', popular: false,
-    items: ['1 anggota tim', 'Posting ke Instagram, Threads, TikTok, dan YouTube', 'Posting 3 kali per hari per platform', 'YouTube 1 video per hari', 'Inbox komentar dan DM Instagram & Threads', '1 Aturan Komentar', 'Insight dan email ringkasan mingguan'],
+    items: ['1 anggota tim', 'Posting ke Instagram, Threads, dan YouTube', 'Posting 3 kali per hari per platform', 'YouTube 1 video per hari', 'Inbox komentar dan DM Instagram & Threads', '1 Aturan Komentar', 'Insight dan email ringkasan mingguan'],
   },
   {
     name: 'Pro', price: 'Rp35rb', for: 'Untuk toko dengan tim kecil yang membalas bergantian.', popular: true,
@@ -430,7 +431,7 @@ const plans = computed(() => {
 
 const steps = [
   { title: 'Daftar dan buat workspace', desc: 'Bikin akun RinkBolt lalu undang anggota tim yang ikut membalas chat.' },
-  { title: 'Hubungkan nomor dan akun', desc: 'Sambungkan nomor WhatsApp Business serta akun Instagram, Threads, YouTube, atau TikTok lewat jalur resmi tiap platform.' },
+  { title: 'Hubungkan nomor dan akun', desc: 'Sambungkan nomor WhatsApp Business serta akun Instagram, Threads, atau YouTube lewat jalur resmi tiap platform.' },
   { title: 'Kirim kampanye pertama', desc: 'Pilih template, tentukan audiens, lalu pantau terkirim, dibaca, dan dibalas.' },
 ]
 </script>
