@@ -40,6 +40,12 @@
   .btn-secondary { @apply bg-navy text-white hover:bg-navy-fill; }
   .btn-outline { @apply border-[1.5px] border-control text-ink hover:bg-sunken; }
   .btn-on-dark { @apply border-[1.5px] border-white/60 text-white hover:bg-white/10; }
+  /* Gambar pixel art tetap tajam saat diperbesar. */
+  .pixel { image-rendering: pixelated; }
+  /* Logo di langit hero naik-turun pelan; mati saat pengguna minta gerak dikurangi. */
+  .float-tile { animation: float-tile 4s ease-in-out infinite; }
+  @keyframes float-tile { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .float-tile { animation: none; } }
 }
 
 /* Satu momen gerak: kartu jadwal hero "mendarat" di samping inbox. Elemen tetap terlihat walau animasi tidak jalan. */

@@ -1,52 +1,71 @@
 <template>
   <div>
-    <!-- Hero -->
-    <!-- Hero: blok navy dengan lingkaran oranye di belakang mockup, seperti rinkwebstudio.com -->
-    <section class="on-dark overflow-hidden bg-navy pb-20 pt-14 text-white lg:pb-24 lg:pt-20">
-      <div class="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+    <!-- Hero: adegan pixel art jalan ruko (gaya baru 2026-12-13; gaya navy lama di tag git backup/tampilan-navy-2026-12-13). -->
+    <section class="relative isolate overflow-hidden bg-[#FEF3DC]">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/hero/kreator-mobile.webp" width="1080" height="1920">
+        <img src="/hero/kreator-desktop.webp" width="1920" height="1080" alt="" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-bottom">
+      </picture>
+      <!-- Logo resmi platform melayang di langit adegan (desktop). Versi pixel art (gambar di /brand/sosmed) atas permintaan pemilik. -->
+      <div class="pointer-events-none absolute inset-0 -z-[6] hidden md:block bg-[radial-gradient(ellipse_40%_42%_at_50%_42%,#FEF3DC_60%,transparent)]" aria-hidden="true" />
+      <div class="pointer-events-none absolute inset-0 -z-[5] hidden lg:block" aria-hidden="true">
+        <span v-for="tile in heroLogos" :key="tile.name" class="float-tile absolute grid overflow-hidden h-16 w-16 place-items-center rounded-2xl border-2 border-[#F3DDB8] bg-white shadow-[4px_4px_0_#E9C893]" :style="tile.style">
+          <img :src="`/brand/sosmed/${tile.name}.webp`" alt="" width="128" height="128" class="h-12 w-12">
+        </span>
+      </div>
+      <div class="container-page flex min-h-[calc(100svh-64px)] flex-col items-center pb-[62vw] pt-10 text-center sm:pb-[48vw] md:pb-[30vw] lg:min-h-[calc(100svh-72px)] lg:pb-[24vw] lg:pt-14 xl:pb-[20vw]">
+        <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white/90 py-1.5 pl-2 pr-4 text-caption font-semibold text-ink shadow-sm">
+          <span class="grid h-6 w-6 place-items-center rounded-full bg-[#EEF4FF]"><MetaLogo class="h-3 w-4 text-[#0866FF]" /></span>
+          Meta Tech Provider resmi
+        </p>
+        <img src="/brand/rinkbolt-pixel.svg" alt="RinkBolt" width="290" height="20" class="pixel mt-6 w-[min(88vw,40rem)]">
+        <h1 class="mt-5 max-w-[46rem] text-[1.75rem] font-bold leading-tight tracking-tight text-ink sm:text-display-lg">
+          WhatsApp resmi + auto-posting sosmed, satu dashboard.
+        </h1>
+        <ul class="mt-4 flex items-center gap-2 lg:hidden" aria-label="Platform yang didukung">
+          <li v-for="tile in heroLogos" :key="tile.name" class="grid h-10 w-10 place-items-center overflow-hidden rounded-xl border-2 border-[#F3DDB8] bg-white shadow-[3px_3px_0_#E9C893]"><img :src="`/brand/sosmed/${tile.name}.webp`" alt="" width="128" height="128" class="h-8 w-8"><span class="sr-only">{{ platformLabel[tile.name] }}</span></li>
+        </ul>
+        <p class="mt-4 max-w-[38rem] text-body text-ink-muted sm:text-body-lg">
+          Balas dan broadcast lewat WhatsApp Business API resmi tanpa takut nomor diblokir. Jadwalkan konten ke Instagram, Threads, dan YouTube, lalu pantau insight-nya dari tempat yang sama. TikTok segera hadir.
+        </p>
+        <div class="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <a :href="SIGNUP_URL" class="btn btn-primary btn-lg">Coba gratis 3 hari <ArrowRight class="h-5 w-5" aria-hidden="true" /></a>
+          <a :href="WHATSAPP_URL" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg bg-white">Tanya tim kami</a>
+        </div>
+        <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-1.5 rounded-2xl bg-white/85 px-4 py-2.5 text-left text-caption text-ink-muted shadow-sm sm:flex sm:flex-wrap sm:justify-center sm:gap-x-5 sm:px-5 sm:text-body-sm">
+          <li v-for="point in heroPoints" :key="point" class="flex items-center gap-2"><Check class="h-4 w-4 text-success" aria-hidden="true" />{{ point }}</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Dasbor: inbox WhatsApp + jadwal posting, dipindah dari hero lama. -->
+    <section class="bg-white py-16 lg:py-20">
+      <div class="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div>
-          <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1.5 pl-2 pr-4 text-caption font-semibold text-white">
-            <span class="grid h-6 w-6 place-items-center rounded-full bg-white"><MetaLogo class="h-3 w-4 text-[#0866FF]" /></span>
-            Meta Tech Provider resmi
-          </p>
-          <h1 class="mt-6 text-display-lg text-white sm:text-display-xl">
-            WhatsApp resmi + auto-posting sosmed, <span class="text-brand-light">satu dashboard.</span>
-          </h1>
-          <p class="mt-5 max-w-[36rem] text-body-lg text-on-navy">
-            Balas dan broadcast lewat WhatsApp Business API resmi tanpa takut nomor diblokir. Jadwalkan konten ke Instagram, Threads, dan YouTube, lalu pantau insight-nya dari tempat yang sama. TikTok segera hadir.
-          </p>
-          <div class="mt-7 grid gap-3 sm:grid-cols-2">
-            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white"><PlatformLogo name="whatsapp" class="h-6 w-6" /></span>
+          <h2 class="text-display-lg text-ink">Satu dashboard untuk chat dan konten</h2>
+          <div class="mt-7 grid gap-3">
+            <div class="flex items-center gap-3 rounded-xl border border-line bg-white p-3">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sunken"><PlatformLogo name="whatsapp" class="h-6 w-6" /></span>
               <span>
-                <span class="block text-label text-white">WhatsApp Gateway resmi</span>
-                <span class="block text-caption text-on-navy">Cloud API Meta, bukan aplikasi tembakan</span>
+                <span class="block text-label text-ink">WhatsApp Gateway resmi</span>
+                <span class="block text-caption text-ink-muted">Cloud API Meta, bukan aplikasi tembakan</span>
               </span>
             </div>
-            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+            <div class="flex items-center gap-3 rounded-xl border border-line bg-white p-3">
               <span class="flex shrink-0 -space-x-2">
-                <span v-for="name in socials" :key="name" class="grid h-9 w-9 place-items-center rounded-full bg-white ring-2 ring-navy"><PlatformLogo :name="name" class="h-[18px] w-[18px]" /></span>
+                <span v-for="name in socials" :key="name" class="grid h-9 w-9 place-items-center rounded-full bg-white ring-2 ring-line"><PlatformLogo :name="name" class="h-[18px] w-[18px]" /></span>
               </span>
               <span>
-                <span class="block text-label text-white">Auto-posting 4 sosmed</span>
-                <span class="block text-caption text-on-navy">Jadwal, utas, dan insight</span>
+                <span class="block text-label text-ink">Auto-posting 3 sosmed</span>
+                <span class="block text-caption text-ink-muted">Jadwal, utas, dan insight. TikTok segera hadir.</span>
               </span>
             </div>
           </div>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a :href="SIGNUP_URL" class="btn btn-primary btn-lg">Coba gratis 3 hari <ArrowRight class="h-5 w-5" aria-hidden="true" /></a>
-            <a :href="WHATSAPP_URL" target="_blank" rel="noopener noreferrer" class="btn btn-on-dark btn-lg">Tanya tim kami</a>
-          </div>
-          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-body-sm text-on-navy">
-            <li v-for="point in heroPoints" :key="point" class="flex items-center gap-2"><Check class="h-4 w-4 text-brand-light" aria-hidden="true" />{{ point }}</li>
-          </ul>
         </div>
 
         <div class="relative py-6 sm:py-10">
-          <!-- Di HP mockup lebih tinggi dari lingkaran, jadi lingkaran digeser ke pojok supaya tetap terlihat. -->
-          <div class="absolute -right-10 top-0 aspect-square w-[72%] rounded-full bg-brand sm:left-1/2 sm:right-auto sm:top-1/2 sm:w-[78%] sm:-translate-x-1/2 sm:-translate-y-1/2" aria-hidden="true" />
+          <div class="absolute -right-10 top-0 aspect-square w-[72%] rounded-full bg-brand-soft sm:left-1/2 sm:right-auto sm:top-1/2 sm:w-[78%] sm:-translate-x-1/2 sm:-translate-y-1/2" aria-hidden="true" />
           <InboxMockup class="relative" />
-          <!-- Kartu jadwal mengambang: menunjukkan posting otomatis di samping inbox WhatsApp. -->
           <div class="settle-in relative mt-4 rounded-xl border border-line bg-white p-4 text-ink shadow-lg sm:absolute sm:-bottom-6 sm:-left-6 sm:mt-0 sm:w-[19rem]">
             <p class="text-label">Terjadwal hari ini</p>
             <ul class="mt-3 space-y-2.5">
@@ -325,16 +344,23 @@ import { ArrowRight, BarChart3, Bot, CalendarClock, CalendarDays, Check, EyeOff,
 import { SIGNUP_URL, WHATSAPP_URL } from '~/utils/links'
 
 useSeoMeta({
-  title: 'RinkBolt — Inbox WhatsApp & Instagram plus posting otomatis ke 4 sosmed',
+  title: 'RinkBolt — Inbox WhatsApp & Instagram plus posting otomatis ke Instagram, Threads & YouTube',
   description: 'Balas chat WhatsApp, Instagram, dan Threads bareng tim, kirim broadcast, jadwalkan posting ke Instagram, Threads, dan YouTube, dan lihat insight-nya dari satu workspace.',
   ogTitle: 'RinkBolt — Semua chat pelanggan, satu inbox',
-  ogDescription: 'Inbox bersama, broadcast, posting terjadwal ke 4 sosmed, dan insight di atas jalur resmi Meta.',
+  ogDescription: 'Inbox bersama, broadcast, posting terjadwal ke Instagram, Threads, dan YouTube, dan insight di atas jalur resmi Meta.',
 })
 
 const heroPoints = ['Jalur resmi Meta', 'Nomor tetap milikmu', 'Siap dipakai agen AI', 'Didampingi tim lokal']
 const socials = ['instagram', 'threads', 'youtube'] as const
 const allPlatforms = ['whatsapp', 'instagram', 'threads', 'tiktok', 'youtube'] as const
 const platformLabel = { whatsapp: 'WhatsApp', instagram: 'Instagram', threads: 'Threads', tiktok: 'TikTok', youtube: 'YouTube' } as const
+// Posisi logo melayang di langit hero (desktop); TikTok belum ditampilkan sampai audit TikTok lolos.
+const heroLogos = [
+  { name: 'whatsapp', style: 'left: 9%; top: 14%; animation-delay: 0s' },
+  { name: 'instagram', style: 'left: 17%; top: 34%; animation-delay: -1.2s' },
+  { name: 'threads', style: 'right: 16%; top: 12%; animation-delay: -2.1s' },
+  { name: 'youtube', style: 'right: 9%; top: 31%; animation-delay: -0.6s' },
+] as const
 const heroSchedule = [
   { name: 'instagram', title: 'Promo akhir pekan', time: '19.00' },
   { name: 'threads', title: 'Utas tips memilih paket', time: '20.30' },
