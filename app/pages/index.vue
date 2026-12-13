@@ -252,7 +252,7 @@
         <div class="mx-auto max-w-[44rem] text-center">
           <p class="eyebrow">Harga</p>
           <h2 class="section-title">Mulai dari Rp20 ribu sebulan.</h2>
-          <p class="section-lead">Semua paket sudah termasuk posting ke tiga sosmed, inbox komentar, dan insight. WhatsApp Business API resmi tersedia di paket Bisnis. Coba gratis {{ trialDays }} hari dengan semua fitur paket {{ trialPlan }}, tanpa kartu kredit. Setelah {{ trialDays }} hari, pilih paket untuk lanjut.</p>
+          <p class="section-lead">Semua paket sudah termasuk posting ke tiga sosmed, inbox komentar, dan insight. WhatsApp Business API resmi tersedia di paket {{ whatsappPlans }}. Coba gratis {{ trialDays }} hari dengan semua fitur paket {{ trialPlan }}, tanpa kartu kredit. Setelah {{ trialDays }} hari, pilih paket untuk lanjut.</p>
         </div>
 
         <ul class="mt-12 grid gap-5 lg:grid-cols-3">
@@ -461,6 +461,9 @@ const trialSource = computed(() =>
 )
 const trialDays = computed(() => trialSource.value?.trialDays ?? 3)
 const trialPlan = computed(() => trialSource.value?.name ?? 'Bisnis')
+const whatsappPlans = computed(() =>
+  (livePlans.value ?? []).filter(p => p.whatsapp).map(p => p.name).join(' dan ') || 'Bisnis',
+)
 
 const steps = [
   { title: 'Daftar dan buat workspace', desc: 'Bikin akun RinkBolt lalu undang anggota tim yang ikut membalas chat.' },
