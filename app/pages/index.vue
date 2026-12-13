@@ -29,7 +29,7 @@
           Balas dan broadcast lewat WhatsApp Business API resmi tanpa takut nomor diblokir. Jadwalkan konten ke Instagram, Threads, dan YouTube, lalu pantau insight-nya dari tempat yang sama. TikTok segera hadir.
         </p>
         <div class="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <a :href="SIGNUP_URL" class="btn btn-primary btn-lg">Coba gratis 3 hari <ArrowRight class="h-5 w-5" aria-hidden="true" /></a>
+          <a :href="SIGNUP_URL" class="btn btn-primary btn-lg">Coba gratis {{ trialDays }} hari <ArrowRight class="h-5 w-5" aria-hidden="true" /></a>
           <a :href="WHATSAPP_URL" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg bg-white">Tanya tim kami</a>
         </div>
         <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-1.5 rounded-2xl bg-white/85 px-4 py-2.5 text-left text-caption text-ink-muted shadow-sm sm:flex sm:flex-wrap sm:justify-center sm:gap-x-5 sm:px-5 sm:text-body-sm">
@@ -160,7 +160,7 @@
       <div class="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div class="min-w-0 lg:col-span-6">
           <p class="eyebrow">Posting otomatis</p>
-          <h2 class="section-title">Bukan cuma chat. Konten ke empat sosmed juga beres dari sini.</h2>
+          <h2 class="section-title">Bukan cuma chat. Konten ke tiga sosmed juga beres dari sini.</h2>
           <p class="section-lead">Tulis sekali, jadwalkan ke Instagram, Threads, dan YouTube, lalu lihat mana yang paling ramai. TikTok segera hadir. Tim kamu tidak perlu login ke tiap aplikasi.</p>
           <ul class="mt-8 space-y-5">
             <li v-for="p in postingFeatures" :key="p.title" class="flex gap-4">
@@ -252,7 +252,7 @@
         <div class="mx-auto max-w-[44rem] text-center">
           <p class="eyebrow">Harga</p>
           <h2 class="section-title">Mulai dari Rp20 ribu sebulan.</h2>
-          <p class="section-lead">Semua paket sudah termasuk posting ke empat sosmed, inbox komentar, dan insight. WhatsApp Business API resmi tersedia di paket Bisnis. Coba gratis 3 hari dengan semua fitur paket Bisnis, tanpa kartu kredit. Setelah 3 hari, pilih paket untuk lanjut.</p>
+          <p class="section-lead">Semua paket sudah termasuk posting ke tiga sosmed, inbox komentar, dan insight. WhatsApp Business API resmi tersedia di paket Bisnis. Coba gratis {{ trialDays }} hari dengan semua fitur paket {{ trialPlan }}, tanpa kartu kredit. Setelah {{ trialDays }} hari, pilih paket untuk lanjut.</p>
         </div>
 
         <ul class="mt-12 grid gap-5 lg:grid-cols-3">
@@ -269,7 +269,7 @@
                 <Check class="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />{{ item }}
               </li>
             </ul>
-            <a :href="SIGNUP_URL" class="btn mt-8" :class="plan.popular ? 'btn-primary' : 'btn-outline'">Coba gratis 3 hari</a>
+            <a :href="SIGNUP_URL" class="btn mt-8" :class="plan.popular ? 'btn-primary' : 'btn-outline'">Coba gratis {{ trialDays }} hari</a>
           </li>
         </ul>
 
@@ -329,9 +329,9 @@
     <section class="section">
       <div class="container-page text-center">
         <h2 class="mx-auto max-w-[48rem] text-[clamp(1.75rem,4.4vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.02em] text-ink">Pelanggan lagi nunggu balasanmu.</h2>
-        <p class="mx-auto mt-4 max-w-[36rem] text-body-lg text-ink-muted">Coba semua fitur paket Bisnis gratis selama 3 hari, atau ngobrol dulu sama tim kami soal kebutuhan bisnismu.</p>
+        <p class="mx-auto mt-4 max-w-[36rem] text-body-lg text-ink-muted">Coba semua fitur paket {{ trialPlan }} gratis selama {{ trialDays }} hari, atau ngobrol dulu sama tim kami soal kebutuhan bisnismu.</p>
         <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a :href="SIGNUP_URL" class="btn btn-primary">Coba gratis 3 hari</a>
+          <a :href="SIGNUP_URL" class="btn btn-primary">Coba gratis {{ trialDays }} hari</a>
           <a :href="WHATSAPP_URL" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><MessageCircle class="h-[18px] w-[18px]" aria-hidden="true" /> Diskusi via WhatsApp</a>
         </div>
       </div>
@@ -454,6 +454,13 @@ const plans = computed(() => {
     items: p.highlights.length ? p.highlights : itemsFromLimits({ ...p.limits, whatsapp: p.whatsapp ? 1 : 0 }),
   }))
 })
+
+// Masa coba memakai paket berbayar dengan urutan tertinggi, sama seperti core (startTrial).
+const trialSource = computed(() =>
+  (livePlans.value ?? []).filter(p => p.priceMonthly > 0).sort((a, b) => b.sort - a.sort || b.priceMonthly - a.priceMonthly)[0],
+)
+const trialDays = computed(() => trialSource.value?.trialDays ?? 3)
+const trialPlan = computed(() => trialSource.value?.name ?? 'Bisnis')
 
 const steps = [
   { title: 'Daftar dan buat workspace', desc: 'Bikin akun RinkBolt lalu undang anggota tim yang ikut membalas chat.' },

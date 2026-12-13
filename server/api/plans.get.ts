@@ -7,6 +7,8 @@ export interface PublicPlan {
   sort: number
   popular: boolean
   whatsapp: boolean
+  /** Lama masa coba (hari); berlaku pada paket berbayar dengan urutan tertinggi. */
+  trialDays?: number
   highlights: string[]
   limits: Record<string, number | null>
 }
