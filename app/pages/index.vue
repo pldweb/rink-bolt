@@ -1,7 +1,8 @@
 <template>
   <div>
     <!-- Hero: adegan pixel art jalan ruko (gaya baru 2026-12-13; gaya navy lama di tag git backup/tampilan-navy-2026-12-13). -->
-    <section class="relative isolate overflow-hidden bg-[#FEF3DC]">
+    <!-- pt = tinggi header: header transparan menumpang di atas hero (lihat layouts/default.vue). -->
+    <section class="relative isolate overflow-hidden bg-[#FEF3DC] pt-16 lg:pt-[72px]">
       <picture>
         <source media="(max-width: 767px)" srcset="/hero/kreator-mobile.webp" width="1080" height="1920">
         <img src="/hero/kreator-desktop.webp" width="1920" height="1080" alt="" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-bottom">

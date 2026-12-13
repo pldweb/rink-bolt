@@ -2,7 +2,7 @@
   <div class="flex min-h-screen flex-col bg-white">
     <a href="#konten" class="sr-only z-[60] rounded-full bg-navy px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-3">Lewati ke konten</a>
 
-    <header class="sticky top-0 z-50 border-b bg-white transition-shadow duration-200" :class="isScrolled ? 'border-line shadow-md' : 'border-transparent'">
+    <header class="sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-200" :class="[overHero ? 'border-transparent bg-transparent' : isScrolled ? 'border-line bg-white shadow-md' : 'border-transparent bg-white', isHome && '-mb-16 lg:-mb-[72px]']">
       <nav class="container-page flex h-16 items-center justify-between gap-6 lg:h-[72px]" aria-label="Utama">
         <NuxtLink to="/" class="flex shrink-0 items-center rounded-sm" aria-label="RinkBolt, ke beranda">
           <BrandLogo />
@@ -10,16 +10,16 @@
 
         <ul class="hidden items-center gap-8 lg:flex">
           <li v-for="link in navLinks" :key="link.to">
-            <NuxtLink :to="link.to" class="relative py-2 text-[15px] font-medium text-ink-muted transition-colors hover:text-ink" :class="isActive(link.to) && 'nav-active'" :aria-current="isActive(link.to) ? 'page' : undefined">{{ link.label }}</NuxtLink>
+            <NuxtLink :to="link.to" class="relative py-2 text-[15px] font-medium transition-colors hover:text-ink" :class="[overHero ? 'text-ink' : 'text-ink-muted', isActive(link.to) && 'nav-active']" :aria-current="isActive(link.to) ? 'page' : undefined">{{ link.label }}</NuxtLink>
           </li>
         </ul>
 
         <div class="hidden items-center gap-2 lg:flex">
-          <a :href="LOGIN_URL" class="btn text-ink hover:bg-sunken">Masuk</a>
+          <a :href="LOGIN_URL" class="btn text-ink" :class="overHero ? 'hover:bg-white/70' : 'hover:bg-sunken'">Masuk</a>
           <a :href="SIGNUP_URL" class="btn btn-primary">Coba gratis</a>
         </div>
 
-        <button ref="menuButton" type="button" class="grid h-11 w-11 place-items-center rounded-full text-ink hover:bg-sunken lg:hidden" :aria-expanded="mobileOpen" aria-controls="menu-ponsel" :aria-label="mobileOpen ? 'Tutup menu' : 'Buka menu'" @click="mobileOpen ? closeMenu() : openMenu()">
+        <button ref="menuButton" type="button" class="grid h-11 w-11 place-items-center rounded-full text-ink lg:hidden" :class="overHero ? 'hover:bg-white/70' : 'hover:bg-sunken'" :aria-expanded="mobileOpen" aria-controls="menu-ponsel" :aria-label="mobileOpen ? 'Tutup menu' : 'Buka menu'" @click="mobileOpen ? closeMenu() : openMenu()">
           <X v-if="mobileOpen" class="h-6 w-6" aria-hidden="true" />
           <Menu v-else class="h-6 w-6" aria-hidden="true" />
         </button>
@@ -101,6 +101,10 @@ const mobileOpen = ref(false)
 const isScrolled = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
 const menuPanel = ref<HTMLElement | null>(null)
+
+// Di beranda header transparan di atas hero; setelah di-scroll (atau menu ponsel dibuka) kembali putih.
+const isHome = computed(() => route.path === '/')
+const overHero = computed(() => isHome.value && !isScrolled.value && !mobileOpen.value)
 
 const isActive = (to: string) => !to.includes('#') && route.path === to
 
